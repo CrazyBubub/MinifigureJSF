@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <title>Home</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+
+<h:body>
+<f:metadata>
+    <f:viewAction action="#{login.requireLogin}" />
+</f:metadata>
+<h:form id="homeForm">
+    <p:growl id="growl" showDetail="true" life="3500"/>
+
+    <div class="app-shell">
+        <div class="frame">
+
+            <!-- TOPBAR -->
+            <div class="topbar">
+                <div class="apptitle">
+                    Minifigur Tracker
+                </div>
+
+                <!-- "Aktuelle Seite" Dropdown (mittig) -->
+                <div class="pagepick">
+                    <div class="inner">
+                        <p:selectOneMenu id="pageMenu" value="#{home.currentPage}" style="width:100%">
+						    <f:selectItem itemLabel="Tracker" itemValue="tracker" />
+						    <f:selectItem itemLabel="Statistiken" itemValue="statistics" />
+						    <f:selectItem itemLabel="Einstellungen" itemValue="settings" />
+						    <p:ajax update=":homeForm:pageContent" />
+						</p:selectOneMenu>	
+                    </div>
+                </div>
+
+                <!-- Export / Import -->
+                <div class="actions">
+                    <p:commandButton value="Export"
+                                     icon="pi pi-upload"
+                                     ajax="false"
+                                     action="#{home.export}"/>
+                    <p:commandButton value="Import"
+                                     icon="pi pi-download"
+                                     ajax="false"
+                                     action="#{home.importData}"/>
+                </div>
+
+                <!-- Logout -->
+                <div class="logoutBox">
+                   <p:commandButton icon="pi pi-sign-out"
+				                 	title="Logout"
+			                 		styleClass="ui-button-rounded ui-button-danger"
+				                 	process="@this"
+				                 	immediate="true"
+				                 	ajax="false"
+				                 	actionListener="#{login.logout}" />
+                </div>
+            </div>
+
+            <!-- CONTENT: Liste + Details -->
+                  
+              
+					<p:outputPanel id="pageContent">
+					    <ui:include src="/#{home.currentPage}.xhtml" />
+					</p:outputPanel>
+          
+        </div>
+    </div>
+
+</h:form>
+</h:body>
+</html>

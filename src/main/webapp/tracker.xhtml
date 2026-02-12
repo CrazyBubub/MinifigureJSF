@@ -1,0 +1,110 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <div class="content">
+
+        <!-- ===================== -->
+        <!-- LISTE -->
+        <!-- ===================== -->
+        <div class="panel-card">
+
+            <!-- Header clean (kein Flex/Spacer mehr) -->
+            <div class="panel-header">
+    <span>Liste</span>
+
+    <div class="panel-header-actions">
+        <p:commandButton value="Neu"
+                         icon="pi pi-plus"
+                         styleClass="p-button-sm"
+                         actionListener="#{home.newItem}"
+                         />
+    </div>
+</div>
+
+            <div class="panel-body">
+
+<h:form id = "listForm">
+    <div class="card">
+<p:dataTable var="m" 
+value="#{minifigureView.minifigures}" 
+selection = "#{minifigureView.selected}"
+rowKey = "#{m.id}"
+selectionMode="single"
+id = "minifigData">
+	<p:column headerText="ID">
+        <h:outputText value="#{m.id}" />
+    </p:column>
+    <p:column headerText="Name">
+        <h:outputText value="#{m.name}" />
+    </p:column>
+
+    <p:column headerText="Beschreibung">
+        <h:outputText value="#{m.description}" />
+    </p:column>
+
+    <p:column headerText="Aktion">
+        <p:commandButton value="Löschen"
+                 action="#{minifigureView.delete}"
+                 process="@this"
+            >
+    <f:setPropertyActionListener target="#{minifigureView.selected}" value="#{m}" />
+</p:commandButton>
+    </p:column>
+</p:dataTable>
+    </div>
+</h:form>
+            </div>
+        </div>
+
+
+        <!-- ===================== -->
+        <!-- DETAILS -->
+        <!-- ===================== -->
+        <div class="panel-card">
+
+            <div class="panel-header">
+    <span>Details</span>
+
+    <div class="panel-header-actions">
+        <p:commandButton value="Speichern"
+                         icon="pi pi-save"
+                         styleClass="p-button-sm"
+                         action="#{minifigureView.saveNewMinifigure(selected)}"
+                         />
+    </div>
+</div>
+
+            <div class="panel-body">
+
+                <p:outputPanel id="details">
+
+                    <div class="formgrid">
+
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <p:inputText id="name"
+                                         value="#{minifigureView.selected.name}"
+                                        disabled="#{minifigureView.selected == null}" />
+                        </div>
+
+                        <div class="field">
+                            <label for="desc">Beschreibung</label>
+                            <p:inputTextarea id="desc"
+                                             value="#{minifigureView.selected.description}"
+                                             rows="3"
+                                             autoResize="false"
+                                             disabled="#{minifigureView.selected.description}" />
+                        </div>
+                        </div>
+
+                </p:outputPanel>
+
+            </div>
+
+    </div>
+    </div>
+
+</ui:composition>

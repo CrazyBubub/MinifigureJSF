@@ -1,0 +1,263 @@
+/* =========================
+   Base
+   ========================= */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    background: url("#{resource['images:Login4.jpg']}") center / cover no-repeat fixed;
+}
+
+
+/* =========================
+   Layout Shell
+   ========================= */
+.app-shell{
+    min-height: 100vh;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+.frame{
+    padding: 18px;
+    border-radius: 18px;
+    border: 2px solid rgba(255,255,255,.55);
+
+    background: rgba(0,0,0,.25);
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================
+   Topbar
+   ========================= */
+.topbar{
+    display: grid;
+    grid-template-columns: 260px 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+
+    padding: 10px;
+
+    border-radius: 14px;
+    border: 2px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.25);
+}
+
+.apptitle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    height:56px;
+
+    font-weight:700;
+    color:#fff;
+
+    border-radius:12px;
+    border:2px solid rgba(255,255,255,.35);
+    background:rgba(0,0,0,.35);
+}
+
+.pagepick{
+    display:flex;
+    justify-content:center;
+    height:56px;
+}
+
+.pagepick .inner{
+    width:min(720px,100%);
+}
+
+.actions,
+.logoutBox{
+    display:flex;
+    gap:10px;
+    justify-content:flex-end;
+}
+
+
+/* =========================
+   Content Grid
+   ========================= */
+.content{
+    margin-top:18px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+
+/* =========================
+   Panels
+   ========================= */
+.panel-card{
+    color:#fff;
+
+    border-radius:14px;
+    border:2px solid rgba(255,255,255,.35);
+
+    background:rgba(0,0,0,.35);
+    backdrop-filter: blur(10px);
+}
+
+.panel-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    /* mehr Luft */
+    padding: 18px 22px;
+
+    /* Typografie größer/fetter */
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: .3px;
+
+    border-bottom: 1px solid rgba(255,255,255,.18);
+}
+
+.panel-header-actions{
+    display:flex;
+    gap:14px;              /* Abstand zwischen Buttons */
+}
+
+.panel-header .p-button{
+    padding: .6rem 1.1rem; /* größerer Klickbereich */
+}
+
+
+
+.panel-body{
+    padding: 20px 22px 22px;
+}
+
+
+
+
+
+/* =========================
+   Details Form
+   ========================= */
+.formgrid{
+    display:grid;
+    gap:12px;
+}
+
+.field label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:rgba(255,255,255,.92);
+}
+
+/* =========================
+   PrimeFaces Inputs
+   ========================= */
+.ui-inputfield,
+.ui-selectonemenu,
+.ui-textarea{
+    width:100%;
+}
+
+
+/* =========================
+   PagePicker Glass Style
+   ========================= */
+.pagepick .ui-selectonemenu{
+    height:56px !important;
+    display:flex;
+    align-items:center;
+
+    color:#fff !important;
+
+    border-radius:14px;
+    border:2px solid rgba(255,255,255,.35) !important;
+    background:rgba(0,0,0,.15) !important;
+
+    backdrop-filter: blur(12px);
+}
+
+.pagepick .ui-selectonemenu-label{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    height:52px !important;
+
+    font-size:20px !important;
+    font-weight:600;
+    color:#fff !important;
+}
+
+.pagepick .ui-selectonemenu-trigger{
+    width:46px;
+    border-left:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.08) !important;
+}
+
+.ui-selectonemenu-panel{
+    border-radius:14px;
+    border:2px solid rgba(255,255,255,.25);
+
+    background:rgba(0,0,0,.85) !important;
+    backdrop-filter: blur(12px);
+}
+
+.ui-selectonemenu-item{
+    padding:10px 14px;
+    color:#fff !important;
+}
+
+.ui-selectonemenu-item:hover,
+.ui-selectonemenu-item.ui-state-highlight{
+    background:rgba(150,150,150,.25) !important;
+}
+
+.ui-selectonemenu-item.ui-state-active{
+    background:rgba(120,120,120,.35) !important;
+}
+
+
+/* =========================
+   Login Card
+   ========================= */
+.ui-card.login-card{
+    width:min(90vw,600px);
+    padding:30px;
+    color:#fff;
+
+    border-radius:18px;
+    background:rgba(0,0,0,.55) !important;
+    backdrop-filter: blur(12px);
+}
+
+.ui-card.login-card .ui-card-title,
+.ui-card.login-card .ui-card-subtitle,
+.ui-card.login-card .ui-outputlabel{
+    color:#fff;
+}
+
+
+/* =========================
+   Responsive
+   ========================= */
+@media (max-width:980px){
+
+    .topbar{
+        grid-template-columns:1fr;
+    }
+
+    .actions,
+    .logoutBox{
+        justify-content:flex-start;
+    }
+
+    .content{
+        grid-template-columns:1fr;
+    }
+}

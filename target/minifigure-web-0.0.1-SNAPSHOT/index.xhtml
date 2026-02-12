@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</h:head>
+
+<h:body style="
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    background-image: url('#{resource['images/Login3.jpg']}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+">
+    <h:form>
+        <p:growl id="growl" showDetail="true" life="3000" />
+
+        <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;">
+            <p:card style="width: 420px;">
+                <f:facet name="title">
+                    Login
+                </f:facet>
+
+                <f:facet name="subtitle">
+                    Bitte melde dich an
+                </f:facet>
+
+                <div style="display:flex; flex-direction:column; gap:12px;">
+
+                    <p:outputLabel for="user" value="Benutzername" />
+                    <p:inputText id="user" value="#{login.username}" required="true"
+                                 requiredMessage="Benutzername fehlt" />
+
+                    <p:outputLabel for="pass" value="Passwort" />
+                    <p:password id="pass" value="#{login.password}" feedback="false"
+                                required="true" requiredMessage="Passwort fehlt" />
+
+                    <p:commandButton value="Anmelden"
+					                 icon="pi pi-sign-in"
+					                 action="#{login.login}"
+					                 process="@this user pass"
+					                 update="growl"
+					                 style="margin-top:8px;" />
+                   	<p:commandButton value="Registrieren"
+					                 type="button"
+					                 icon="pi pi-user-plus"
+					                 onclick="PF('regDlg').show()"
+					                 styleClass="ui-button-secondary"/>
+
+                </div>
+            </p:card>
+        </div>
+        <p:dialog header="Registrieren"
+          widgetVar="regDlg"
+          modal="true"
+          width="400">
+
+    <h:panelGrid columns="1" style="gap:10px">
+
+        <p:inputText placeholder="Benutzername"
+                     value="#{login.regUsername}" required="true"/>
+
+        <p:password placeholder="Passwort"
+                    value="#{login.regPassword}" required="true"/>
+
+        <p:commandButton value="Speichern"
+                         action="#{login.register}"
+                         update="growl"
+                         oncomplete="PF('regDlg').hide()"/>
+
+    </h:panelGrid>
+
+</p:dialog>
+    </h:form>
+</h:body>
+</html>

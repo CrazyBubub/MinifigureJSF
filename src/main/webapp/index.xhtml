@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Login</title>
+<h:outputStylesheet library="css" name="style.css"/>
+
+</h:head>
+
+<h:body>
+<h:form id="form">
+    <p:growl id="growl" showDetail="true" life="3000" />
+
+    <div style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;">
+        <p:card styleClass="login-card">
+            <f:facet name="title">Login / Registrierung</f:facet>
+            <f:facet name="subtitle">Melde dich an oder erstelle ein Konto</f:facet>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+
+                <p:outputLabel for="user" value="Benutzername" />
+                <p:inputText id="user"
+                             value="#{login.username}"
+                             required="true"
+                             requiredMessage="Benutzername fehlt" />
+
+                <p:outputLabel for="pass" value="Passwort" />
+                <p:password id="pass"
+                            value="#{login.password}"
+                            feedback="false"
+                            required="true"
+                            requiredMessage="Passwort fehlt" />
+
+                <div style="display:flex; gap:10px; margin-top:20px;">
+                  <p:commandButton 	value="Anmelden"
+				                 	action="#{login.login}"
+				                 	process="@form"
+				                 	ajax="false"/>
+
+                    <p:commandButton value="Registrieren"
+                                     icon="pi pi-user-plus"
+                                     action="#{login.register}"
+                                     process="@form"
+                                     update="growl"
+                                     styleClass="ui-button-secondary"/>
+                </div>
+
+            </div>
+        </p:card>
+    </div>
+</h:form>
+</h:body>
+</html>

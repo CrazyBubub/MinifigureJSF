@@ -1,0 +1,7 @@
+database/DbConfig.class
+database/DatabaseConnection.class
+logic/MinifigureService.class
+logic/UserService.class
+data/User.class
+data/Minifigure.class
+login/Login.class
